@@ -1,0 +1,20 @@
+{
+  "name": "chalkline-local",
+  "interface": {
+    "displayName": "Chalkline (local)"
+  },
+  "plugins": [
+    {
+      "name": "chalkline",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "chalkline-mcp"
+version = "0.1.0"
+requires-python = ">=3.14"
+license = "MIT"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "fastapi>=0.165.2",
+    "pillow>=13.0.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "sqlalchemy>=2.1.10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../../api"]
+
+[tool.ruff.lint]
+extend-select = ["I"]

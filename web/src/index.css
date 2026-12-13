@@ -1,0 +1,70 @@
+:root {
+  --ground: #f3f4f1;
+  --paper: #ffffff;
+  --ink: #17201c;
+  --ink-hover: #2c3833;
+  --soft-ink: #55605a;
+  --rule: #c9cec8;
+  --blue: #1b5fc1;
+  --blue-wash: #eaf0fa;
+  --sky: #dbe6ec;
+  --tape: #f5c518;
+  --alarm: #9a2a1a;
+  --print-soft-ink: #444;
+  --text-font: 'Barlow', system-ui, sans-serif;
+  --heading-font: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+
+  font: 17px/1.45 var(--text-font);
+  color: var(--ink);
+  background: var(--ground);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
