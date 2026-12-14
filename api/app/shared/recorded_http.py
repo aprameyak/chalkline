@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -24,14 +25,22 @@ class RecordingTransport(httpx.BaseTransport):
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         response = self._network.handle_request(request)
         response.read()
-        if response.headers.get("content-type", "").startswith(BINARY_TYPE_PREFIX):
-            return response
-        record = {
-            "request": request_key(request),
-            "status": response.status_code,
-            "content_type": response.headers.get("content-type", ""),
-            "body": response.text,
-        }
+        content_type = response.headers.get("content-type", "")
+        if content_type.startswith(BINARY_TYPE_PREFIX):
+            record = {
+                "request": request_key(request),
+                "status": response.status_code,
+                "content_type": content_type,
+                "encoding": "base64",
+                "body": base64.b64encode(response.content).decode(),
+            }
+        else:
+            record = {
+                "request": request_key(request),
+                "status": response.status_code,
+                "content_type": content_type,
+                "body": response.text,
+            }
         self._directory.mkdir(parents=True, exist_ok=True)
         fixture_path(self._directory, request).write_text(
             json.dumps(record, indent=1, ensure_ascii=False) + "\n"
@@ -56,9 +65,14 @@ class ReplayTransport(httpx.BaseTransport):
                 "Record one with `scripts/lookup --record`.",
                 request=request,
             )
+        body = (
+            base64.b64decode(record["body"])
+            if record.get("encoding") == "base64"
+            else record["body"].encode()
+        )
         return httpx.Response(
             record["status"],
             headers={"content-type": record["content_type"]},
-            content=record["body"].encode(),
+            content=body,
             request=request,
         )
