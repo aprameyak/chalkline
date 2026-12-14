@@ -217,7 +217,7 @@ test('a person who never drags looks around with the buttons and the keyboard', 
     const lookAround = page.getByRole('group', { name: 'Look around' });
     const hint = page.getByText('Drag to turn the model. Scroll to zoom.');
     const startView = lookAround.getByRole('button', { name: 'Start view' });
-    const fromAbove = lookAround.getByRole('button', { name: 'From above' });
+    const fromAbove = lookAround.getByRole('button', { name: 'Aerial photo' });
     await expect(hint).toBeVisible();
     await expect(lookAround).toContainText('Looking at the front, from the street');
     await expect(startView).toHaveAttribute('aria-current', 'true');
@@ -269,7 +269,7 @@ test.describe('on a phone', () => {
         await expect(page.locator('canvas')).toBeVisible();
         await expect(page.getByText('Drag with one finger to turn. Pinch to zoom.')).toBeVisible();
         const lookAround = page.getByRole('group', { name: 'Look around' });
-        await expect(lookAround.getByRole('button')).toHaveText(['Turn left', 'Turn right', 'From above', 'Start view']);
+        await expect(lookAround.getByRole('button')).toHaveText(['Turn left', 'Turn right', 'Aerial photo', 'Start view']);
         await page.getByRole('button', { name: /^Line 1, In the price: Rebuild the porch steps/ }).tap();
         const label = page.locator('.sv-callout');
         await expect(label).toContainText('$1,280');
